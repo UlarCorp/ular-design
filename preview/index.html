@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ular: образцы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: var(--fw-regular) var(--fs-md)/1.5 var(--font-ui); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 96px; padding: 0 var(--gutter-desktop); border-bottom: 1px solid var(--border); }
+  header img { height: 32px; display: block; }
+  .logo-dark { display: none !important; }
+  [data-theme="dark"] .logo-light { display: none !important; }
+  [data-theme="dark"] .logo-dark { display: block !important; }
+  main { padding: var(--sp-6) var(--gutter-desktop) var(--sp-7); display: grid; gap: var(--sp-7); }
+  main > section { min-width: 0; }
+  h1 { font-size: var(--fs-xl); margin: 0; }
+  h2 { font-size: var(--fs-lg); margin: 0 0 var(--sp-4); }
+  .muted { color: var(--text-muted); font-size: var(--fs-sm); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--sp-3); }
+  .sw { border: 1px solid var(--border); border-radius: var(--r-block); overflow: hidden; background: var(--card); }
+  .sw div:first-child { height: 64px; }
+  .sw div:last-child { padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); }
+  .sw b { display: block; font-weight: var(--fw-semibold); }
+  .btn { height: var(--size-control); padding: 0 var(--sp-4); border-radius: var(--r-control); font: var(--fw-semibold) var(--fs-md) var(--font-ui); border: 1px solid transparent; cursor: pointer; transition: background var(--motion-duration-fast) var(--motion-ease), border-color var(--motion-duration-fast) var(--motion-ease); }
+  .btn-main { background: var(--accent); color: var(--text-on-accent); }
+  .btn-main:active { background: var(--accent-pressed); }
+  .btn-plain { background: var(--card); color: var(--text); border-color: var(--border-strong); }
+  .btn-quiet { background: transparent; color: var(--text); }
+  .btn-quiet:hover { background: var(--surface); }
+  .btn-danger { background: var(--card); color: var(--error); border-color: var(--error); }
+  label { display: grid; gap: var(--sp-1); font-weight: var(--fw-semibold); color: var(--text-soft); width: 280px; }
+  input { height: var(--size-control); padding: 0 var(--sp-3); border: 1px solid var(--border-strong); border-radius: var(--r-control); background: var(--card); color: var(--text); font: var(--fs-md) var(--font-ui); outline: none; transition: border-color var(--motion-duration-fast) var(--motion-ease); }
+  input:focus { border-color: var(--accent); }
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 128px; height: 26px; border-radius: var(--r-control); border: 1px solid var(--border-strong); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+  .b-work { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text-strong); }
+  .b-done { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); }
+  .b-err { background: var(--error-soft); border-color: var(--error-soft); color: var(--error); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-block); padding: var(--sp-5); }
+  .tiles { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: var(--sp-4); }
+  .emp { position: relative; overflow: hidden; background: var(--card-dark); color: #F1F0EA; border-radius: var(--r-block); padding: var(--sp-5); min-height: 180px; }
+  .emp::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: var(--accent); filter: blur(60px); opacity: .55; }
+  .emp img { height: 22px; }
+  .emp .name { font-size: var(--fs-2xl); font-weight: var(--fw-bold); margin-top: var(--sp-5); }
+  .tile { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-block); padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-1); }
+  .tile .num { font-size: var(--fs-num); font-weight: var(--fw-bold); line-height: 1.1; }
+  .tile .num.acc { color: var(--accent-text); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-block); overflow: hidden; }
+  th, td { text-align: left; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--divider); }
+  th { font-size: var(--fs-xs); color: var(--text-muted); font-weight: var(--fw-semibold); }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background var(--motion-duration-fast) var(--motion-ease); }
+  tbody tr:hover { background: var(--surface); }
+  .tw { overflow-x: auto; border-radius: var(--r-block); }
+  .tw table { min-width: 560px; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .menu { width: 292px; background: var(--surface); border-radius: var(--r-block); padding: var(--sp-3); display: grid; gap: var(--sp-1); }
+  .mi { height: 40px; display: flex; align-items: center; padding: 0 var(--sp-3); border-radius: var(--r-control); }
+  .mi.on { background: var(--card); box-shadow: inset 0 0 0 1px var(--border); color: var(--accent-text); font-weight: var(--fw-semibold); }
+  .radii .box { width: 96px; height: 64px; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; font-size: var(--fs-sm); }
+  .bar { height: 8px; border-radius: var(--r-xs); background: var(--track); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 62%; background: var(--accent); }
+  @media (max-width: 1280px) { header, main { padding-inline: var(--gutter-laptop); } .tiles { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { header, main { padding-inline: var(--gutter-mobile); } .tiles { grid-template-columns: 1fr; } label { width: 100%; } .menu { width: 100%; } }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo-light" src="../assets/logo/ular-logo-color.svg" alt="Ular">
+  <img class="logo-dark" src="../assets/logo/ular-logo-color-inverse.svg" alt="Ular">
+  <button class="btn btn-plain" id="theme">Темная тема</button>
+</header>
+<main>
+  <section>
+    <h1>Образцы</h1>
+    <p class="muted">Все значения берутся из tokens/tokens.css.</p>
+  </section>
+
+  <section>
+    <h2>Палитра брендбука</h2>
+    <div class="grid">
+      <div class="sw"><div style="background:var(--ular-orange)"></div><div><b>Оранжевый</b>#FF4600, 165 C</div></div>
+      <div class="sw"><div style="background:var(--ular-graphite)"></div><div><b>Графит</b>#333130, 4286 C</div></div>
+      <div class="sw"><div style="background:var(--ular-beige)"></div><div><b>Бежевый</b>#F1F0EA, 427 C</div></div>
+      <div class="sw"><div style="background:var(--ular-white)"></div><div><b>Белый</b>#FFFFFF</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Роли цветов в текущей теме</h2>
+    <div class="grid" id="roles"></div>
+  </section>
+
+  <section>
+    <h2>Кнопки</h2>
+    <div class="row">
+      <button class="btn btn-main">Подать заявку</button>
+      <button class="btn btn-plain">Скачать</button>
+      <button class="btn btn-quiet">Отмена</button>
+      <button class="btn btn-danger">Отказать</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Поле</h2>
+    <label>ИИН<input placeholder="12 цифр"></label>
+  </section>
+
+  <section>
+    <h2>Статусы</h2>
+    <div class="row">
+      <span class="badge">Новая</span>
+      <span class="badge b-work">На согласовании</span>
+      <span class="badge b-done">Утверждено</span>
+      <span class="badge b-err">Отказано</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Карточка сотрудника и плитки</h2>
+    <div class="tiles">
+      <div class="emp">
+        <img src="../assets/logo/ular-logo-color-inverse.svg" alt="Ular">
+        <div class="name">Айгерим Сапарова</div>
+        <div style="opacity:.8">Бухгалтер, финансовый отдел</div>
+      </div>
+      <div class="tile"><span class="muted">Стаж</span><span class="num">3 года</span><span class="muted">в компании</span></div>
+      <div class="tile"><span class="muted">Отпуск</span><span class="num">18,5 дня</span><span class="muted">остаток</span><div class="bar"><i></i></div></div>
+      <div class="tile"><span class="muted">Зарплата</span><span class="num acc">412 300 ₸</span><span class="muted">к выплате за ноябрь</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Таблица</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Заявление</th><th>Период</th><th>Статус</th><th style="text-align:right">Дней</th></tr></thead>
+      <tbody>
+        <tr><td>Ежегодный отпуск</td><td>21.12.2026–04.01.2027</td><td><span class="badge b-work">На согласовании</span></td><td class="n">14</td></tr>
+        <tr><td>Справка с места работы</td><td>18.12.2026</td><td><span class="badge b-done">Готова</span></td><td class="n">—</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Меню</h2>
+    <div class="menu">
+      <div class="mi">Главная</div>
+      <div class="mi on">Зарплата</div>
+      <div class="mi">Отпуск</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Скругления</h2>
+    <div class="row radii">
+      <div class="box" style="border-radius:var(--r-control)">8</div>
+      <div class="box" style="border-radius:var(--r-block)">12</div>
+      <div class="box" style="border-radius:var(--r-window)">16</div>
+      <div class="box" style="width:64px;border-radius:var(--r-round)">круг</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Знак и значок TechService</h2>
+    <div class="row">
+      <img src="../assets/mark/ular-mark-orange.svg" alt="" height="48">
+      <img src="../assets/techservice/techservice-icon.svg" alt="" height="48">
+    </div>
+  </section>
+</main>
+<script>
+  const roles = ["bg","surface","card","card-dark","text","text-muted","border","accent","accent-soft","accent-text","track","error"];
+  document.getElementById("roles").innerHTML = roles.map(r =>
+    `<div class="sw"><div style="background:var(--${r})"></div><div><b>${r}</b><span class="v" data-r="${r}"></span></div></div>`).join("");
+  const fill = () => document.querySelectorAll(".v").forEach(e =>
+    e.textContent = getComputedStyle(document.documentElement).getPropertyValue("--" + e.dataset.r).trim());
+  const btn = document.getElementById("theme");
+  const apply = t => { document.documentElement.dataset.theme = t; btn.textContent = t === "dark" ? "Светлая тема" : "Темная тема"; fill(); };
+  btn.addEventListener("click", e => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply(next);
+    const x = e.clientX, y = e.clientY, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => apply(next)).ready.then(() =>
+      document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }));
+  });
+  apply(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</body>
+</html>

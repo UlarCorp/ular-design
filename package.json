@@ -1,0 +1,11 @@
+{
+  "name": "ular-design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Дизайн-система Ular: токены, логотипы и правила оформления для приложения, портала, сайта и документов",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-tokens.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE.md"
+}

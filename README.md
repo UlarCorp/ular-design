@@ -1,0 +1,72 @@
+# Ular: дизайн-система
+
+Единые правила оформления всех продуктов группы компаний Ular: мобильное приложение, сайт и Портал Ular,
+Ular TechService, QazDesk внутри портала, презентации, документы, обложки новостей. Здесь записано, как выглядит
+бренд, какие цвета, шрифты, размеры и элементы брать и почему так решено.
+
+Правило одно: **своих цветов, размеров и приемов не придумываем.** Нужного нет - сначала добавляем сюда через
+pull request, потом используем.
+
+## С чего начать
+
+| Задача | Читать |
+|---|---|
+| Логотип, знак, значок TechService | [docs/01-brand.md](docs/01-brand.md) |
+| Цвета, светлая и темная тема, статусы | [docs/02-color.md](docs/02-color.md) |
+| Шрифты и размеры текста | [docs/03-type.md](docs/03-type.md) |
+| Отступы, сетка, выравнивание | [docs/04-layout.md](docs/04-layout.md) |
+| Скругления, тени, движение, смена темы | [docs/05-shape-motion.md](docs/05-shape-motion.md) |
+| Кнопки, поля, таблицы, меню, карточки | [docs/06-components.md](docs/06-components.md) |
+| Тексты интерфейса | [docs/07-copy.md](docs/07-copy.md) |
+| Чего не делаем (признаки «ИИ-вида») | [docs/08-dont.md](docs/08-dont.md) |
+| Приложение, сайт и портал, TechService, презентации, документы, обложки | [docs/09-platforms.md](docs/09-platforms.md) |
+| Проверка перед сдачей | [docs/10-checklist.md](docs/10-checklist.md) |
+| Все решения с датами | [DECISIONS.md](DECISIONS.md) |
+| Где сейчас расходятся продукты | [docs/11-open-questions.md](docs/11-open-questions.md) |
+
+Наглядно все токены и элементы в обеих темах: [preview/index.html](preview/index.html).
+
+## Что в репозитории
+
+| Папка | Что внутри |
+|---|---|
+| `tokens/tokens.json` | Источник всех значений: цвета обеих тем, шрифты, шкалы, движение |
+| `tokens/tokens.css` | Переменные CSS для сайта, портала, веб-панелей. Собирается из json |
+| `tokens/tokens.ts` | Те же значения для React Native и TypeScript. Собирается из json |
+| `assets/logo` | Логотип: цветной, для темного фона, белый, графитовый (SVG) |
+| `assets/mark` | Знак без слова: оранжевый, белый, графитовый |
+| `assets/techservice` | Значок Ular TechService |
+| `assets/graphics` | Лепестки для фона баннеров |
+| `preview/` | Страница с образцами |
+| `tools/build-tokens.mjs` | Сборка tokens.css и tokens.ts с проверкой контраста |
+
+PNG логотипов, иконки приложения, шрифты Onest и Roboto Mono (лицензия OFL) и исходные PDF брендбука лежат в
+бренд-ките отдела. Шрифт Aeonik платный и в репозиторий не входит.
+
+## Как подключить
+
+Сайт, портал, веб-панель:
+
+```css
+@import "ular-design/tokens/tokens.css";
+
+.button-main {
+  height: var(--size-control);
+  border-radius: var(--r-control);
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+```
+
+Тема переключается атрибутом `data-theme="light"` или `data-theme="dark"` на `<html>`.
+
+Мобильное приложение: значения из `tokens/tokens.ts` (`lightColors`, `darkColors`, `radius`, `space`, `size`).
+
+## Как изменить
+
+Коротко: ветка, правка, снимки до и после в светлой и темной теме, строка в `DECISIONS.md`, pull request.
+Подробно: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+```
+npm run build   # собрать tokens.css и tokens.ts, проверить контраст
+```

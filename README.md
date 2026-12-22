@@ -20,6 +20,7 @@ pull request, потом используем.
 | Тексты интерфейса | [docs/07-copy.md](docs/07-copy.md) |
 | Чего не делаем (признаки «ИИ-вида») | [docs/08-dont.md](docs/08-dont.md) |
 | Приложение, сайт и портал, TechService, презентации, документы, обложки | [docs/09-platforms.md](docs/09-platforms.md) |
+| Меню слева портала: строение, размеры, разделы, свернутое меню | [docs/12-portal-menu.md](docs/12-portal-menu.md) |
 | Проверка перед сдачей | [docs/10-checklist.md](docs/10-checklist.md) |
 | Все решения с датами | [DECISIONS.md](DECISIONS.md) |
 | Где сейчас расходятся продукты | [docs/11-open-questions.md](docs/11-open-questions.md) |

@@ -70,3 +70,45 @@
 ## Проверка
 
 В репозитории SSL есть скрипт поиска штампов: `py .claude/skills/ui-copy-ru/scripts/check.py <файл>`.
+
+## Наименования организаций
+
+Пишем только так, в этом порядке, с формой собственности и кавычками «». В портале список один:
+`src/shared/config/organizations.ts`; наименования из eo приводятся к нему.
+
+1. ТОО «TEHNOPARK KZ»
+2. ТОО «Седьмой путь»
+3. ИП ТрансТех
+4. ТОО «ТЛК ТОБОЛ»
+5. ТОО «ALLUR AUTO QOSTANAY»
+6. ТОО «ALLUR AUTO TOBOL»
+7. КФ «Сохранения и развития костанайской породы лошадей «Qostanai Argymagy»
+8. ТОО «Saran Machinery»
+9. ТОО «Саранский МашЗавод»
+10. ТОО «AQBALYQ KZ»
+11. ТОО «QazDefense»
+12. ТОО «ProProduction10»
+13. ТОО «KST RECYCLING»
+14. ТОО «ЖайсанСтрой»
+15. ТОО «METRA 01»
+16. ТОО «Agro-Invest Qazaqstan»
+17. ТОО «КазТеплант»
+18. ТОО «РУДНЕНСКИЙ КИРПИЧНЫЙ ЗАВОД»
+19. ТОО «S-Agro-Borovskoe»
+20. ТОО «КАМЕНСКУРАЛЬСК»
+21. ТОО «KRONVEL»
+22. ТОО «RAVENMARK»
+23. ЧК «Ular Grain Trading Ltd.»
+24. ТОО «North Grain»
+25. ТОО «Qala Media»
+26. ТОО «Elite Su»
+27. ТОО «Ular Service»
+28. ТОО «UlarTech Service»
+29. ТОО «ULAR TRUCKS»
+30. ТОО «Север Агро LTD»
+31. ТОО «SteelRouteLogistics»
+32. ТОО «CampusOne»
+33. ТОО «Forest Master»
+34. ИП КИМ
+
+«Ular TechService» - название сервиса (заявки на уборку), организация называется ТОО «UlarTech Service».

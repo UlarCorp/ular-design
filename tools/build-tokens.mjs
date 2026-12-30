@@ -53,6 +53,11 @@ ${flat(t.color.dark, "")}
 writeFileSync(join(root, "tokens", "tokens.css"), css);
 
 const values = (g) => Object.fromEntries(Object.entries(g).filter(([k]) => !k.startsWith("$")).map(([k, v]) => [k, v.value]));
+const m = values(t.motion);
+const motion = {
+  ease: m.ease.match(/[\d.]+/g).map(Number),
+  ...Object.fromEntries(Object.entries(m).filter(([k]) => k.startsWith("duration-")).map(([k, v]) => [k.slice(9), parseInt(v, 10)])),
+};
 const ts = `// Ular: токены для React Native и TypeScript. Собрано из tokens.json командой npm run build, руками не править.
 export const brand = ${JSON.stringify(values(t.brand), null, 2)} as const;
 
@@ -63,6 +68,12 @@ export const darkColors = ${JSON.stringify(values(t.color.dark), null, 2)} as co
 export const radius = { xs: 2, control: 8, block: 12, window: 16 } as const;
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 24, 6: 32, 7: 48 } as const;
 export const size = { control: 40, controlSmall: 32, touch: 44, controlLarge: 48, statusBadgeWidth: 128, statusBadgeHeight: 26 } as const;
+
+// Кривая - четыре числа для Easing.bezier, длительности в миллисекундах
+export const motion = ${JSON.stringify(motion, null, 2)} as const;
+
+// Правила - docs/13-behavior.md
+export const behavior = ${JSON.stringify(values(t.behavior), null, 2)} as const;
 `;
 writeFileSync(join(root, "tokens", "tokens.ts"), ts);
 
@@ -87,6 +98,7 @@ const ratio = (a, b) => {
 const pairs = [
   ["text", "bg"], ["text", "surface"], ["text-soft", "bg"], ["text-muted", "bg"], ["text-muted", "surface"],
   ["accent-text", "bg"], ["accent-text-strong", "accent-soft"], ["text-on-accent", "accent"], ["text-on-accent", "card-dark"],
+  ["done-text", "done-soft"], ["done-text", "card"],
 ];
 let failed = 0;
 for (const theme of ["light", "dark"]) {

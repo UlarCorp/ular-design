@@ -4,6 +4,8 @@
 UlarTech Service, QazDesk внутри портала, презентации, документы, обложки новостей. Здесь записано, как выглядит
 бренд, какие цвета, шрифты, размеры и элементы брать и почему так решено.
 
+Вид у продукта может быть свой, **поведение общих механизмов одинаковое** ([docs/13-behavior.md](docs/13-behavior.md)).
+
 Правило одно: **своих цветов, размеров и приемов не придумываем.** Нужного нет - сначала добавляем сюда через
 pull request, потом используем.
 
@@ -21,6 +23,11 @@ pull request, потом используем.
 | Чего не делаем (признаки «ИИ-вида») | [docs/08-dont.md](docs/08-dont.md) |
 | Приложение, сайт и портал, UlarTech Service, презентации, документы, обложки | [docs/09-platforms.md](docs/09-platforms.md) |
 | Меню слева портала: строение, размеры, разделы, свернутое меню | [docs/12-portal-menu.md](docs/12-portal-menu.md) |
+| Поведение: тема, вход, код, ошибки, связь, формы, разрешения | [docs/13-behavior.md](docs/13-behavior.md) |
+| iPhone, Android, браузер, выход в магазины | [docs/14-ios-android-web.md](docs/14-ios-android-web.md) |
+| Доступность | [docs/15-accessibility.md](docs/15-accessibility.md) |
+| Правила разработки | [docs/16-development.md](docs/16-development.md) |
+| Источники и лицензии | [docs/17-sources.md](docs/17-sources.md) |
 | Проверка перед сдачей | [docs/10-checklist.md](docs/10-checklist.md) |
 | Все решения с датами | [DECISIONS.md](DECISIONS.md) |
 | Где сейчас расходятся продукты | [docs/11-open-questions.md](docs/11-open-questions.md) |
@@ -31,7 +38,7 @@ pull request, потом используем.
 
 | Папка | Что внутри |
 |---|---|
-| `tokens/tokens.json` | Источник всех значений: цвета обеих тем, шрифты, шкалы, движение |
+| `tokens/tokens.json` | Источник всех значений: цвета обеих тем, шрифты, шкалы, движение, числа поведения |
 | `tokens/tokens.css` | Переменные CSS для сайта, портала, веб-панелей. Собирается из json |
 | `tokens/tokens.ts` | Те же значения для React Native и TypeScript. Собирается из json |
 | `assets/logo` | Логотип: цветной, для темного фона, белый, графитовый (SVG) |
@@ -61,7 +68,8 @@ PNG логотипов, иконки приложения, шрифты Onest и
 
 Тема переключается атрибутом `data-theme="light"` или `data-theme="dark"` на `<html>`.
 
-Мобильное приложение: значения из `tokens/tokens.ts` (`lightColors`, `darkColors`, `radius`, `space`, `size`).
+Мобильное приложение: значения из `tokens/tokens.ts` (`lightColors`, `darkColors`, `radius`, `space`, `size`,
+`motion`, `behavior`).
 
 ## Как изменить
 

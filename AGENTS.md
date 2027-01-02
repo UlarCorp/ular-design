@@ -16,4 +16,6 @@
 8. Код - по [docs/16-development.md](docs/16-development.md), площадка - по
    [docs/14-ios-android-web.md](docs/14-ios-android-web.md), доступность - по [docs/15-accessibility.md](docs/15-accessibility.md).
 9. Репозиторий открытый: внутренних адресов, логинов, имен людей и слабых мест продуктов сюда не писать.
-10. Желтый `#FFCE64` в интерфейсах не использовать. Градиентов в интерфейсе нет.
+10. Тусклых цветов нет. Каждый новый цвет измерить: `node tools/color.mjs "#..."`, пороги -
+    [docs/18-color-system.md](docs/18-color-system.md). Новый продукт начинать с [docs/19-new-app.md](docs/19-new-app.md).
+11. Желтый `#FFCE64` в интерфейсах не использовать. Градиентов в интерфейсе нет.

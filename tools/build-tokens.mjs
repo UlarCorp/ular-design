@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { contrast, dull, rgb } from "./color.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const t = JSON.parse(readFileSync(join(root, "tokens", "tokens.json"), "utf8"));
@@ -78,40 +79,43 @@ export const behavior = ${JSON.stringify(values(t.behavior), null, 2)} as const;
 writeFileSync(join(root, "tokens", "tokens.ts"), ts);
 
 // Контраст: текст на своем фоне не ниже 4,5:1 (WCAG AA)
-const hex = (h) => {
-  const m = /^#([0-9a-f]{6})$/i.exec(h);
-  if (!m) return null;
-  const n = parseInt(m[1], 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-};
-const lum = (rgb) => {
-  const [r, g, b] = rgb.map((c) => {
-    c /= 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const ratio = (a, b) => {
-  const [x, y] = [lum(hex(a)), lum(hex(b))].sort((p, q) => q - p);
-  return (x + 0.05) / (y + 0.05);
-};
 const pairs = [
   ["text", "bg"], ["text", "surface"], ["text-soft", "bg"], ["text-muted", "bg"], ["text-muted", "surface"],
   ["accent-text", "bg"], ["accent-text-strong", "accent-soft"], ["text-on-accent", "accent"], ["text-on-accent", "card-dark"],
-  ["done-text", "done-soft"], ["done-text", "card"],
+  ["done-text", "done-soft"], ["done-text", "card"], ["error", "card"],
 ];
+// Значок, точка, линия, заливка на фоне: 3:1
+const marks = [["accent", "bg"], ["accent", "card"], ["done", "bg"], ["done", "card"], ["error", "bg"]];
+// Насыщенность: тусклый цвет сборку не проходит (docs/18-color-system.md)
+const vivid = {
+  solid: ["accent", "accent-pressed", "accent-light", "error", "done"],
+  text: ["accent-text", "accent-text-strong", "done-text"],
+  soft: ["accent-soft", "error-soft", "done-soft"],
+};
 let failed = 0;
 for (const theme of ["light", "dark"]) {
   const c = values(t.color[theme]);
   for (const [fg, bg] of pairs) {
-    if (!hex(c[fg]) || !hex(c[bg])) continue;
-    const r = ratio(c[fg], c[bg]);
+    if (!rgb(c[fg]) || !rgb(c[bg])) continue;
+    const r = contrast(c[fg], c[bg]);
     // белый на #FF4600 дает 3,5:1: допустимо только для крупного текста и кнопок от 14px полужирным (AA Large)
     const min = fg === "text-on-accent" && bg === "accent" ? 3 : 4.5;
     const ok = r >= min;
     if (!ok) failed++;
     console.log(`${ok ? "ок " : "НЕТ"} ${theme.padEnd(5)} ${fg} на ${bg}: ${r.toFixed(2)} (нужно ${min})`);
   }
+  for (const [fg, bg] of marks) {
+    const r = contrast(c[fg], c[bg]);
+    if (r < 3) failed++;
+    console.log(`${r >= 3 ? "ок " : "НЕТ"} ${theme.padEnd(5)} значок ${fg} на ${bg}: ${r.toFixed(2)} (нужно 3)`);
+  }
+  for (const [role, names] of Object.entries(vivid)) {
+    for (const name of names) {
+      const why = dull(c[name], role);
+      if (why) failed++;
+      console.log(`${why ? "НЕТ" : "ок "} ${theme.padEnd(5)} насыщенность ${name}${why ? `: ${why}` : ""}`);
+    }
+  }
 }
-console.log(failed ? `\nКонтраст ниже нормы: ${failed}` : "\nСобрано: tokens/tokens.css, tokens/tokens.ts. Контраст в норме.");
+console.log(failed ? `\nНе прошло проверок: ${failed}` : "\nСобрано: tokens/tokens.css, tokens/tokens.ts. Контраст и насыщенность в норме.");
 process.exit(failed ? 1 : 0);

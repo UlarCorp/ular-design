@@ -15,6 +15,8 @@ pull request, потом используем.
 |---|---|
 | Логотип, знак, значок UlarTech Service | [docs/01-brand.md](docs/01-brand.md) |
 | Цвета, светлая и темная тема, статусы | [docs/02-color.md](docs/02-color.md) |
+| **Новый продукт: с чего начать, по шагам** | [docs/19-new-app.md](docs/19-new-app.md) |
+| Как сделать цвет ярким и читаемым, подбор и проверка | [docs/18-color-system.md](docs/18-color-system.md) |
 | Шрифты и размеры текста | [docs/03-type.md](docs/03-type.md) |
 | Отступы, сетка, выравнивание | [docs/04-layout.md](docs/04-layout.md) |
 | Скругления, тени, движение, смена темы | [docs/05-shape-motion.md](docs/05-shape-motion.md) |
@@ -46,7 +48,8 @@ pull request, потом используем.
 | `assets/techservice` | Значок UlarTech Service |
 | `assets/graphics` | Лепестки для фона баннеров |
 | `preview/` | Страница с образцами |
-| `tools/build-tokens.mjs` | Сборка tokens.css и tokens.ts с проверкой контраста |
+| `tools/build-tokens.mjs` | Сборка tokens.css и tokens.ts с проверкой контраста и насыщенности |
+| `tools/color.mjs` | Измерить цвет и подобрать его роли для двух тем |
 
 PNG логотипов, иконки приложения, шрифты Onest и Roboto Mono (лицензия OFL) и исходные PDF брендбука лежат в
 бренд-ките отдела. Шрифт Aeonik платный и в репозиторий не входит.

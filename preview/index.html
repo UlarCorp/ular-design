@@ -97,6 +97,17 @@
   </section>
 
   <section>
+    <h2>Ярко и тускло</h2>
+    <p class="muted">Слева так не делаем, справа замена. Пороги - docs/18-color-system.md.</p>
+    <div class="grid">
+      <div class="sw"><div style="background:#3E8E63"></div><div><b>Тусклый зеленый</b>насыщенность 0,10</div></div>
+      <div class="sw"><div style="background:#00A651"></div><div><b>Яркий зеленый</b>насыщенность 0,17</div></div>
+      <div class="sw"><div style="background:#5F7F9C"></div><div><b>Пыльно-синий</b>насыщенность 0,06</div></div>
+      <div class="sw"><div style="background:#0090FF"></div><div><b>Яркий синий</b>насыщенность 0,19</div></div>
+    </div>
+  </section>
+
+  <section>
     <h2>Кнопки</h2>
     <div class="row">
       <button class="btn btn-main">Подать заявку</button>
@@ -174,7 +185,7 @@
   </section>
 </main>
 <script>
-  const roles = ["bg","surface","card","card-dark","text","text-muted","border","accent","accent-soft","accent-text","track","error"];
+  const roles = ["bg","surface","card","card-dark","text","text-muted","border","accent","accent-soft","accent-text","track","error","error-soft","done","done-soft","done-text"];
   document.getElementById("roles").innerHTML = roles.map(r =>
     `<div class="sw"><div style="background:var(--${r})"></div><div><b>${r}</b><span class="v" data-r="${r}"></span></div></div>`).join("");
   const fill = () => document.querySelectorAll(".v").forEach(e =>
